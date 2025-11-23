@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL3 - 3D WebGL</title>
+    <script type="text/javascript" src="main.js"></script>
+    <script type="text/javascript" src="data.js"></script>
+    <script type="text/javascript" src="gl-matrix-min.js"></script>
+    <script type="text/javascript" src="IOHandler.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+        
+        #canvasContainer {
+            background: #2c5f8d;
+            padding: 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        
+        #myCanvas {
+            display: block;
+            border-radius: 20px;
+        }
+        
+        .info-text {
+            color: #bdc3c7;
+            font-size: 16px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .controls {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: white;
+            max-width: 800px;
+        }
+        
+        .controls h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .control-item {
+            padding: 15px;
+            background: rgba(52, 152, 219, 0.3);
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid rgba(52, 152, 219, 0.5);
+        }
+        
+        .control-desc {
+            color: #ecf0f1;
+            font-size: 15px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body onload="main()">
+    <h1>3D Huruf AL3</h1>
+    
+    <div id="canvasContainer">
+        <canvas id="myCanvas" width="800px" height="600px"></canvas>
+    </div>
+    
+    <div class="controls">
+        <h3>🎮 Kontrol Interaksi</h3>
+        <div class="control-grid">
+            <div class="control-item">
+                <div class="control-desc">Pause / Resume rotasi</div>
+            </div>
+            <div class="control-item">
+                <div class="control-desc">Rotasi sumbu Y (kiri/kanan)</div>
+            </div>
+            <div class="control-item">
+                <div class="control-desc">Rotasi sumbu X (atas/bawah)</div>
+            </div>
+        </div>
+    </div>
+
+    <script id="vertexShaderCode" type="notjs">
+        attribute vec3 aPosition;
+        attribute vec3 aColor;
+        attribute vec3 aNormal;
+        varying vec3 vPosition;
+        varying vec3 vColor;
+        varying vec3 vNormal;
+        uniform mat4 uProjection;
+        uniform mat4 uView;
+        uniform mat4 uModel;
+        void main() {
+            gl_Position = uProjection * uView * uModel * vec4(aPosition, 1.0);
+            vPosition = (uModel * vec4(aPosition, 1.0)).xyz;
+            vColor = aColor;
+            vNormal = aNormal;
+        }
+    </script>
+</body>
+</html>
